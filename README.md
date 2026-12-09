@@ -3,7 +3,7 @@
 This repository accompanies the article
 
 > N. A. Nouri, *A hardware-independent recording protocol for interoperable precision beekeeping data: cross-climate
-> evaluation and open-source LoRaWAN devices*, submitted to Computers and Electronics in Agriculture.
+> evaluation and open-hardware LoRaWAN devices*, submitted to Computers and Electronics in Agriculture.
 
 It contains the open hardware designs of the three devices of the reference implementation (schematics, circuit
 boards and enclosure) and the scripts that produced the results of the article. The firmware and the cloud platform

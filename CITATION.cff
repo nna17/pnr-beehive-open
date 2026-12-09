@@ -13,7 +13,7 @@ keywords:
   - open hardware
 preferred-citation:
   type: article
-  title: "A hardware-independent recording protocol for interoperable precision beekeeping data: cross-climate evaluation and open-source LoRaWAN devices"
+  title: "A hardware-independent recording protocol for interoperable precision beekeeping data: cross-climate evaluation and open-hardware LoRaWAN devices"
   authors:
     - family-names: Nouri
       given-names: Nabil Abdelkader
