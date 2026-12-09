@@ -1,0 +1,122 @@
+def build():
+    s = Sheet()
+
+    # ---- A. Power (same as Hive Node 1) -------------------------------
+    s.frame("A. POWER: solar, charger, battery, fuel gauge", 10, 15, 147, 127)
+    s.block("Solar_Panel", "PV1", "Solar 5V 4.5W 165x165", 22, 35, ["SOLAR_P", "GND"], "8")
+    s.part("Connector_Generic:Conn_01x02", "J1", "IP68 2-pin (panel)", 60, 35, ["SOLAR_P", "GND"],
+           props={"PNR item": "16"})
+    s.part("Device:D_Schottky", "D1", "1N5819 (reverse polarity)", 92, 35, {"1": "SOLAR_IN", "2": "SOLAR_P"},
+           ref_at=(88, 30), val_at=(84, 40), props={"PNR item": "42"})
+    s.part("Device:Fuse", "F1", "1A", 118, 35, {"1": "VSYS_RAW", "2": "VSYS"}, props={"PNR item": "43"})
+    s.part("Device:C_Polarized", "C1", "100uF 10V", 135, 35, {"1": "VSYS", "2": "GND"}, props={"PNR item": "28"})
+    s.block("bq24074_Charger", "U1", "bq24074 solar charger", 45, 75,
+            ["SOLAR_IN", "GND", "BQ_TS", None, None,
+             "VBAT", "VSYS_RAW", "GND", "GND", None, None], "17")
+    s.block("MAX17048_Gauge", "U3", "MAX17048 fuel gauge", 110, 75,
+            ["VBAT", "GND", "+3V3", "GND", "I2C_SCL", "I2C_SDA", None, None], "7")
+    s.part("Device:Battery_Cell", "BT1", "Li-ion 1S2P 18650", 22, 108, {"1": "CELL+", "2": "CELL-"},
+           props={"PNR item": "22"})
+    s.block("LiIon_Protection_1S", "U2", "1S protection", 75, 106, ["CELL+", "CELL-", "VBAT", "GND"], "23")
+    s.part("Device:Thermistor_NTC", "TH1", "10k NTC (opt.)", 130, 106, {"1": "BQ_TS", "2": "GND"}, dnp=True)
+    s.text("U1 OUT -> F1 -> RAK19001 P3 (3.3-5.5 V input),\nselector switch = non-rechargeable.\n"
+           "NEVER feed P1: its abs. max is 4.3 V and\nthe bq24074 OUT reaches 4.4 V in sun.", 62, 116, 1.0)
+
+    # ---- B. MCU, radio, status LEDs ------------------------------------
+    s.frame("B. MCU + LoRa + STATUS LEDs", 150, 15, 277, 127)
+    s.block("RAK4631_RAK19001", "U4", "RAK4631 + RAK19001", 205, 62,
+            ["VSYS", "GND", "+3V3", "GND",
+             "I2C_SDA", "I2C_SCL", "ONEWIRE", "SW_EN", "I2S_SCK", "I2S_SD", "I2S_WS", "ACC_INT1", "LID",
+             "CNT_INT", "LED_G", "LED_B", "RF_LORA", None], "1, 2")
+    s.part("Device:Antenna", "AE1", "868 MHz RP-SMA (via U.FL pigtail)", 258, 34, {"1": "RF_LORA"},
+           ref_at=(261, 30), val_at=(242, 26), props={"PNR item": "9, 10"})
+    s.part("power:PWR_FLAG", "#FLG01", "PWR_FLAG", 160, 45, {"1": "GND"}, in_bom=False,
+           ref_at=(160, 45), val_at=(156, 41))
+    for k, (net, color, ref_r, ref_d) in enumerate([("LED_G", "green", "R4", "D2"),
+                                                     ("LED_B", "blue", "R5", "D3")]):
+        x0 = 165 + k * 38
+        s.part("Device:R", ref_r, "1k", x0, 97, {"1": net, "2": net + "_A"}, props={"PNR item": "-"})
+        s.part("Device:LED", ref_d, f"LED {color} 3mm", x0 + 16, 107, {"1": "GND", "2": net + "_A"},
+               ref_at=(x0 + 13, 101), val_at=(x0 + 10, 111))
+    s.text("Status LEDs: blue = joining, green = uplink sent (IO5 is now I2S WS).\n"
+           "GNSS (RAK12500, I2C 0x42) plugs into a RAK19001 sensor slot: no carrier wiring.", 153, 117, 1.0)
+
+    # ---- C. Sensors on the carrier -------------------------------------
+    s.frame("C. CARRIER: tilt, entrance-counter expander, optional enclosure temperature", 280, 15, 475, 127)
+    s.block("LIS2DW12_Module", "U5", "LIS2DW12 (I2C 0x19)", 305, 42,
+            ["+3V3", "GND", "+3V3", "+3V3", "I2C_SCL", "I2C_SDA", "ACC_INT1", None], "-")
+    s.block("DS18B20_Probe", "U6", "DS18B20 #3 enclosure (optional)", 378, 42, ["+3V3", "ONEWIRE", "GND"], "4")
+    s.block("MCP23017_Module", "U12", "MCP23017 (I2C 0x20)", 445, 62,
+            ["+3V3", "GND", "I2C_SCL", "I2C_SDA", "+3V3", "GND", "GND", "GND",
+             "CNT_INT", None, "BEAM1", "BEAM2", "BEAM3", "BEAM4", "BEAM5", None, None, None], "-")
+    s.part("Device:R", "R1", "4.7k", 330, 92, {"1": "+3V3", "2": "ONEWIRE"}, props={"PNR item": "-"})
+    s.part("Device:R", "R2", "2.2k DNP", 360, 92, {"1": "+3V3", "2": "I2C_SDA"}, dnp=True)
+    s.part("Device:R", "R3", "2.2k DNP", 390, 92, {"1": "+3V3", "2": "I2C_SCL"}, dnp=True)
+    s.text("R1: 1-Wire pull-up (required).  R2/R3: fit only if the I2C bus fails on long cables.\n"
+           "U12: beam inputs use the MCP23017 internal pull-ups; INTA -> AIN0 wakes the MCU on a beam change.",
+           284, 110, 1.0)
+
+    # ---- D. Weighing + switched sensor supply ----------------------------
+    s.frame("D. WEIGHING (NAU7802, 4 load cells, cable C) + SWITCHED SENSOR SUPPLY", 10, 132, 200, 250)
+    s.block("Load_Switch", "U7", "Load switch", 35, 160, ["+3V3", "SW_EN", "GND", "3V3_SW", "GND"], "24")
+    s.part("Device:C", "C2", "10uF", 62, 165, {"1": "3V3_SW", "2": "GND"}, props={"PNR item": "28"})
+    s.part("Device:C", "C3", "100nF", 74, 165, {"1": "3V3_SW", "2": "GND"}, props={"PNR item": "28"})
+    s.block("NAU7802_Module", "U8", "NAU7802 (I2C 0x2A)", 108, 165,
+            ["+3V3", "GND", "I2C_SDA", "I2C_SCL", None, None, "LC_E+", "LC_E-", "LC_A-", "LC_A+", None], "-")
+    s.part("Connector_Generic:Conn_01x04", "J4", "Cable C (terminal 3.5mm)", 150, 163,
+           ["LC_E+", "LC_E-", "LC_A+", "LC_A-"], props={"PNR item": "13"}, ref_at=(146, 157), val_at=(140, 172))
+    cells = [("LC1", "LC_E+", "RING_A", "RING_D"), ("LC2", "LC_A+", "RING_A", "RING_B"),
+             ("LC3", "LC_E-", "RING_C", "RING_B"), ("LC4", "LC_A-", "RING_C", "RING_D")]
+    for i, (ref, red, white, black) in enumerate(cells):
+        s.block("LoadCell_HalfBridge", ref, f"{ref} 50/100 kg", 186, 148 + i * 24, [red, white, black], "5")
+    s.text("3V3_SW (U7, enabled by IO2) feeds the CO2, gas and microphone pod\n"
+           "and the entrance beams only while they are measured.\n"
+           "Ring: diagonal LC1/LC3 reds = E+/E-, LC2/LC4 reds = A+/A-.", 14, 222, 1.0)
+
+    # ---- E. Inside the hive (cable A) -----------------------------------
+    s.frame("E. INSIDE THE HIVE (cable A)", 205, 132, 305, 250)
+    s.part("Connector_Generic:Conn_01x04", "J2", "Cable A-1 (terminal)", 222, 152,
+           ["+3V3", "GND", "I2C_SDA", "I2C_SCL"], props={"PNR item": "13, 38"}, ref_at=(218, 146), val_at=(208, 161))
+    s.part("Connector_Generic:Conn_01x04", "J3", "Cable A-2 (terminal)", 222, 192,
+           ["ONEWIRE", "LID", "GND", None], props={"PNR item": "13, 38"}, ref_at=(218, 186), val_at=(208, 201))
+    s.block("SHT35_Module", "U9", "SHT35 brood (0x44) + PTFE cap", 272, 152,
+            ["+3V3", "GND", "I2C_SDA", "I2C_SCL"], "37, 26")
+    s.block("DS18B20_Probe", "U10", "DS18B20 #1 brood", 272, 183, ["+3V3", "ONEWIRE", "GND"], "4")
+    s.block("DS18B20_Probe", "U13", "DS18B20 #2 upper box", 272, 205, ["+3V3", "ONEWIRE", "GND"], "4")
+    s.part("Switch:SW_Push_Open", "SW1", "Micro limit switch NC, pressed by roof", 262, 232, {"1": "LID", "2": "GND"},
+           ref_at=(258, 226), val_at=(244, 238), props={"PNR item": "21"})
+
+    # ---- F. Hive-top pod (cable D) -------------------------------------
+    s.frame("F. HIVE-TOP POD: CO2, gas, sound (cable D, <= 0.5 m)", 310, 132, 475, 250)
+    s.part("Connector_Generic:Conn_01x04", "J6", "Cable D-1 (terminal)", 330, 152,
+           ["3V3_SW", "GND", "I2C_SDA", "I2C_SCL"], props={"PNR item": "13"}, ref_at=(326, 146), val_at=(316, 161))
+    s.part("Connector_Generic:Conn_01x04", "J7", "Cable D-2 (terminal)", 330, 195,
+           ["I2S_SCK", "I2S_WS", "I2S_SD", "GND"], props={"PNR item": "13"}, ref_at=(326, 189), val_at=(316, 204))
+    s.block("SCD41_Module", "U14", "SCD41 CO2 (0x62)", 390, 152, ["3V3_SW", "GND", "I2C_SCL", "I2C_SDA"], "36")
+    s.block("BME688_Module", "U15", "BME688 gas (0x76)", 450, 152, ["3V3_SW", "GND", "I2C_SDA", "I2C_SCL"], "47")
+    s.block("INMP441_Mic", "U16", "INMP441 I2S microphone", 420, 200,
+            ["3V3_SW", "GND", "GND", "I2S_WS", "I2S_SCK", "I2S_SD"], "45")
+    s.text("Pod under the cover, above the frames. The microphone is read in short bursts;\n"
+           "only band energies and features are sent, never raw audio.", 314, 228, 1.0)
+
+    # ---- G. Under the roof (cable B) + notes -----------------------------
+    s.frame("G. UNDER THE ROOF: BH1750 (cable B)", 480, 15, 585, 127)
+    s.part("Connector_Generic:Conn_01x04", "J5", "Cable B (terminal)", 500, 40,
+           ["+3V3", "GND", "I2C_SDA", "I2C_SCL"], props={"PNR item": "13, 20"}, ref_at=(496, 34), val_at=(486, 49))
+    s.block("BH1750_Module", "U11", "BH1750 GY-30 (0x23)", 555, 40,
+            ["+3V3", "GND", "I2C_SCL", "I2C_SDA", "GND"], "29")
+    s.text("I2C1 bus: 0x19 LIS2DW12, 0x20 MCP23017, 0x23 BH1750,\n0x2A NAU7802, 0x36 MAX17048, 0x42 GNSS,\n"
+           "0x44 SHT35, 0x62 SCD41, 0x76 BME688 (no conflicts).\n"
+           "Pin map: IO1 1-Wire, IO2 switched supply,\nIO3 I2S SCK, IO4 I2S SD, IO5 I2S WS,\n"
+           "IO6 LIS2DW12 INT1, AIN1 lid, AIN0 counter INT.\n"
+           "Outside T/RH: apiary weather station.", 484, 70, 1.0)
+
+    # ---- H. Entrance counter (cable E) -----------------------------------
+    s.frame("H. ENTRANCE COUNTER: 5 IR break-beam pairs (cable E)", 480, 132, 585, 250)
+    s.part("Connector_Generic:Conn_01x04", "J8", "Cable E-1 (terminal)", 500, 152,
+           ["3V3_SW", "GND", "BEAM1", "BEAM2"], props={"PNR item": "13"}, ref_at=(496, 146), val_at=(486, 161))
+    s.part("Connector_Generic:Conn_01x04", "J9", "Cable E-2 (terminal)", 500, 195,
+           ["BEAM3", "BEAM4", "BEAM5", "GND"], props={"PNR item": "13"}, ref_at=(496, 189), val_at=(486, 204))
+    for i in range(5):
+        s.block("IR_BeamPair", f"U{20 + i}", f"Beam {i + 1}", 562, 145 + i * 20, ["3V3_SW", "GND", f"BEAM{i + 1}"], "35")
+    return s

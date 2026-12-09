@@ -1,0 +1,116 @@
+def build():
+    s = Sheet()
+
+    # ---- A. Power (same as the hive nodes) ------------------------------
+    s.frame("A. POWER: solar, charger, battery, fuel gauge", 10, 15, 147, 127)
+    s.block("Solar_Panel", "PV1", "Solar 5V 4.5W 165x165", 22, 35, ["SOLAR_P", "GND"], "8")
+    s.part("Connector_Generic:Conn_01x02", "J1", "IP68 2-pin (panel)", 60, 35, ["SOLAR_P", "GND"],
+           props={"PNR item": "16"})
+    s.part("Device:D_Schottky", "D1", "1N5819 (reverse polarity)", 92, 35, {"1": "SOLAR_IN", "2": "SOLAR_P"},
+           ref_at=(88, 30), val_at=(84, 40), props={"PNR item": "42"})
+    s.part("Device:Fuse", "F1", "1A", 118, 35, {"1": "VSYS_RAW", "2": "VSYS"}, props={"PNR item": "43"})
+    s.part("Device:C_Polarized", "C1", "100uF 10V", 135, 35, {"1": "VSYS", "2": "GND"}, props={"PNR item": "28"})
+    s.block("bq24074_Charger", "U1", "bq24074 solar charger", 45, 75,
+            ["SOLAR_IN", "GND", "BQ_TS", None, None,
+             "VBAT", "VSYS_RAW", "GND", "GND", None, None], "17")
+    s.block("MAX17048_Gauge", "U3", "MAX17048 fuel gauge", 110, 75,
+            ["VBAT", "GND", "+3V3", "GND", "I2C_SCL", "I2C_SDA", None, None], "7")
+    s.part("Device:Battery_Cell", "BT1", "Li-ion 1S2P 18650", 22, 108, {"1": "CELL+", "2": "CELL-"},
+           props={"PNR item": "22"})
+    s.block("LiIon_Protection_1S", "U2", "1S protection", 75, 106, ["CELL+", "CELL-", "VBAT", "GND"], "23")
+    s.part("Device:Thermistor_NTC", "TH1", "10k NTC (opt.)", 130, 106, {"1": "BQ_TS", "2": "GND"}, dnp=True)
+    s.text("U1 OUT -> F1 -> RAK19001 P3 (3.3-5.5 V input),\nselector switch = non-rechargeable.\n"
+           "NEVER feed P1: its abs. max is 4.3 V and\nthe bq24074 OUT reaches 4.4 V in sun.", 62, 116, 1.0)
+
+    # ---- B. MCU, radio, status LEDs ------------------------------------
+    s.frame("B. MCU + LoRa + STATUS LEDs", 150, 15, 277, 127)
+    s.block("RAK4631_RAK19001", "U4", "RAK4631 + RAK19001", 205, 62,
+            ["VSYS", "GND", "+3V3", "GND",
+             "I2C_SDA", "I2C_SCL", "ONEWIRE", "SW_EN", "WIND_PULSE", "LEAF_WET", "RAIN_PULSE", "PM_EN",
+             "VANE", "SOIL_MOIST", "RG_TX", "RG_RX", "PM_TX", "PM_RX", "LED_G", "LED_B", "RF_LORA", None], "1, 2")
+    s.part("Device:Antenna", "AE1", "868 MHz RP-SMA (via U.FL pigtail)", 258, 30, {"1": "RF_LORA"},
+           ref_at=(261, 26), val_at=(242, 22), props={"PNR item": "9, 10"})
+    s.part("power:PWR_FLAG", "#FLG01", "PWR_FLAG", 160, 40, {"1": "GND"}, in_bom=False,
+           ref_at=(160, 40), val_at=(156, 36))
+    for k, (net, color, ref_r, ref_d) in enumerate([("LED_G", "green", "R4", "D2"),
+                                                     ("LED_B", "blue", "R5", "D3")]):
+        x0 = 165 + k * 38
+        s.part("Device:R", ref_r, "1k", x0, 100, {"1": net, "2": net + "_A"}, props={"PNR item": "-"})
+        s.part("Device:LED", ref_d, f"LED {color} 3mm", x0 + 16, 110, {"1": "GND", "2": net + "_A"},
+               ref_at=(x0 + 13, 104), val_at=(x0 + 10, 114))
+    s.text("GNSS (RAK12500, I2C 0x42) plugs into a RAK19001 sensor slot: no carrier wiring.", 153, 120, 1.0)
+
+    # ---- C. On the carrier: pressure, pull-ups ---------------------------
+    s.frame("C. CARRIER: pressure sensor, bus and pulse pull-ups", 280, 15, 475, 127)
+    s.block("BMP390_Module", "U5", "BMP390 (I2C 0x77)", 310, 45,
+            ["+3V3", "GND", "I2C_SCL", "I2C_SDA", "+3V3", "+3V3"], "46")
+    s.part("Device:R", "R1", "4.7k", 340, 92, {"1": "+3V3", "2": "ONEWIRE"}, props={"PNR item": "-"})
+    s.part("Device:R", "R2", "2.2k DNP", 360, 92, {"1": "+3V3", "2": "I2C_SDA"}, dnp=True)
+    s.part("Device:R", "R3", "2.2k DNP", 380, 92, {"1": "+3V3", "2": "I2C_SCL"}, dnp=True)
+    s.part("Device:R", "R6", "10k (vane)", 400, 92, {"1": "3V3_SW", "2": "VANE"}, props={"PNR item": "-"})
+    s.part("Device:R", "R7", "10k", 420, 92, {"1": "+3V3", "2": "WIND_PULSE"}, props={"PNR item": "-"})
+    s.part("Device:C", "C4", "100nF (debounce)", 440, 92, {"1": "WIND_PULSE", "2": "GND"}, props={"PNR item": "28"})
+    s.part("Device:R", "R8", "10k", 460, 92, {"1": "+3V3", "2": "RAIN_PULSE"}, props={"PNR item": "-"})
+    s.text("U5 vents through the enclosure's pressure-compensation membrane.\n"
+           "R6 forms a divider with the vane; R7/C4 pull up and debounce the anemometer reed;\n"
+           "R8 pulls up the RG-15 open-collector output (wakes the MCU when rain starts).", 284, 108, 1.0)
+
+    # ---- D. Supplies -----------------------------------------------------
+    s.frame("D. SUPPLIES: switched 3.3 V, 5 V boost, switched 5 V", 10, 132, 200, 250)
+    s.block("Load_Switch", "U7", "Load switch 3V3_SW", 35, 160, ["+3V3", "SW_EN", "GND", "3V3_SW", "GND"], "24")
+    s.part("Device:C", "C2", "10uF", 62, 165, {"1": "3V3_SW", "2": "GND"}, props={"PNR item": "28"})
+    s.part("Device:C", "C3", "100nF", 74, 165, {"1": "3V3_SW", "2": "GND"}, props={"PNR item": "28"})
+    s.block("Boost_5V", "U13", "5 V buck-boost (always on)", 120, 160, ["VSYS", "GND", "VSYS", "5V", "GND"], "57")
+    s.part("Device:C_Polarized", "C5", "47uF", 150, 165, {"1": "5V", "2": "GND"}, props={"PNR item": "28"})
+    s.block("Load_Switch", "U14", "Load switch 5V_SW", 120, 205, ["5V", "PM_EN", "GND", "5V_SW", "GND"], "24")
+    s.text("3V3_SW (IO2): vane divider, soil and leaf probes, read briefly.\n"
+           "5V: RG-15 always on (about 0.1 mA dry).\n5V_SW (IO6): PMS5003 only while sampling.", 14, 228, 1.0)
+
+    # ---- E. Radiation shield (cable A) ---------------------------------
+    s.frame("E. RADIATION SHIELD, 1.5-2 m (cable A)", 205, 132, 305, 250)
+    s.part("Connector_Generic:Conn_01x04", "J2", "Cable A (terminal)", 222, 152,
+           ["+3V3", "GND", "I2C_SDA", "I2C_SCL"], props={"PNR item": "13, 20"}, ref_at=(218, 146), val_at=(208, 161))
+    s.block("SHT35_Module", "U9", "SHT35 outside T/RH (0x44)", 272, 152,
+            ["+3V3", "GND", "I2C_SDA", "I2C_SCL"], "37, 25")
+    s.block("BME688_Module", "U15", "BME688 gas (0x76, optional)", 272, 190,
+            ["+3V3", "GND", "I2C_SDA", "I2C_SCL"], "47")
+    s.text("Ventilated radiation shield, same exposure as the hives.", 209, 225, 1.0)
+
+    # ---- F. Rain gauge (cable C) --------------------------------------
+    s.frame("F. RAIN: Hydreon RG-15 (cable C + pulse on J5)", 310, 132, 475, 250)
+    s.part("Connector_Generic:Conn_01x04", "J4", "Cable C (terminal)", 330, 152,
+           ["5V", "GND", "RG_TX", "RG_RX"], props={"PNR item": "13"}, ref_at=(326, 146), val_at=(316, 161))
+    s.block("RG15_RainGauge", "U16", "RG-15 optical rain gauge", 420, 160,
+            ["5V", "GND", "RG_TX", "RG_RX", "RAIN_PULSE"], "48")
+    s.text("Serial (3.3 V logic): accumulation, rate and configuration -> UART1.\n"
+           "Tipping output (open collector) -> IO5 interrupt: wakes the node at rain onset.", 314, 225, 1.0)
+
+    # ---- G. Light (cable B) + notes ------------------------------------
+    s.frame("G. LIGHT: VEML7700 (cable B)", 480, 15, 585, 127)
+    s.part("Connector_Generic:Conn_01x04", "J3", "Cable B (terminal)", 500, 40,
+           ["+3V3", "GND", "I2C_SDA", "I2C_SCL"], props={"PNR item": "13"}, ref_at=(496, 34), val_at=(486, 49))
+    s.block("VEML7700_Module", "U11", "VEML7700 (0x10)", 555, 40, ["+3V3", "GND", "I2C_SCL", "I2C_SDA"], "-")
+    s.text("I2C1 bus: 0x10 VEML7700, 0x36 MAX17048,\n0x42 GNSS, 0x44 SHT35, 0x76 BME688,\n0x77 BMP390 (no conflicts).\n"
+           "Pin map: IO1 1-Wire, IO2 3V3_SW, IO3 anemometer,\nIO4/AIN2 leaf wetness, IO5 rain pulse, IO6 5V_SW,\n"
+           "AIN0 vane, AIN1 soil moisture,\nUART1 RG-15, UART0 PMS5003.", 484, 70, 1.0)
+
+    # ---- H. Wind + particulate matter ----------------------------------
+    s.frame("H. WIND (J5) + PARTICULATE MATTER (J6)", 480, 132, 585, 250)
+    s.part("Connector_Generic:Conn_01x04", "J5", "Cable D: pulses (terminal)", 500, 152,
+           ["RAIN_PULSE", "WIND_PULSE", "VANE", "GND"], props={"PNR item": "13"}, ref_at=(496, 146), val_at=(486, 161))
+    s.block("Anemometer", "U17", "Cup anemometer", 560, 148, ["WIND_PULSE", "GND"], "-")
+    s.block("WindVane", "U18", "Wind vane", 560, 170, ["VANE", "GND"], "-")
+    s.part("Connector_Generic:Conn_01x04", "J6", "Cable E: PMS5003 (terminal)", 500, 205,
+           ["5V_SW", "GND", "PM_TX", "PM_RX"], props={"PNR item": "13"}, ref_at=(496, 199), val_at=(486, 214))
+    s.block("PMS5003", "U19", "PMS5003 (optional)", 560, 210, ["5V_SW", "GND", None, None, "PM_TX", "PM_RX"], "-")
+
+    # ---- I. Soil and leaf (cables F, G) --------------------------------
+    s.frame("I. SOIL AND LEAF (optional: cables F, G)", 10, 255, 300, 370)
+    s.part("Connector_Generic:Conn_01x04", "J7", "Cable F: analog (terminal)", 30, 280,
+           ["3V3_SW", "GND", "SOIL_MOIST", "LEAF_WET"], props={"PNR item": "13"}, ref_at=(26, 274), val_at=(16, 289))
+    s.part("Connector_Generic:Conn_01x04", "J8", "Cable G: soil temperature (terminal)", 30, 325,
+           ["+3V3", "ONEWIRE", "GND", None], props={"PNR item": "13"}, ref_at=(26, 319), val_at=(16, 334))
+    s.block("SoilMoisture", "U20", "Soil moisture probe", 100, 278, ["3V3_SW", "GND", "SOIL_MOIST"], "-")
+    s.block("LeafWetness", "U21", "Leaf-wetness sensor", 180, 278, ["3V3_SW", "GND", "LEAF_WET"], "-")
+    s.block("DS18B20_Probe", "U22", "DS18B20 soil temperature", 100, 325, ["+3V3", "ONEWIRE", "GND"], "4")
+    return s

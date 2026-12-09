@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "HiveNode2")(type "KiCad")(uri "${KIPRJMOD}/HiveNode2.kicad_sym")(options "")(descr "Hive Node 2 module blocks"))
+)

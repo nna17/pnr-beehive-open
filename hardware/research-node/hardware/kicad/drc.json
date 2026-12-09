@@ -1,0 +1,520 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-01T20:10:14",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "HiveNode2.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "2bc84d76-f53e-4c2c-a0ad-626154dbeef2"
+                },
+                {
+                    "description": "Reference field of H1",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 99.85
+                    },
+                    "uuid": "4b255b88-035c-4a81-9e7b-2ba11150801e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "2bc84d76-f53e-4c2c-a0ad-626154dbeef2"
+                },
+                {
+                    "description": "Reference field of H2",
+                    "pos": {
+                        "x": 256.0,
+                        "y": 99.85
+                    },
+                    "uuid": "f15ff9a4-8b9e-4315-ac74-13be027325f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'TO RAK19001' on F.Silkscreen",
+                    "pos": {
+                        "x": 181.275,
+                        "y": 105.005
+                    },
+                    "uuid": "4cb69728-09a6-4ce8-9bb4-3f31b86b8272"
+                },
+                {
+                    "description": "Reference field of U4",
+                    "pos": {
+                        "x": 181.27,
+                        "y": 105.62
+                    },
+                    "uuid": "e7ed75f1-d776-45ed-9214-9bfb8ba7f5ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'JOIN' on F.Silkscreen",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 110.565
+                    },
+                    "uuid": "578107db-7b3b-412c-bad9-009f85fff6ce"
+                },
+                {
+                    "description": "Reference field of D3",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 111.04
+                    },
+                    "uuid": "64c174d2-c421-4adb-b9cf-0779096f6801"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'JOIN' on F.Silkscreen",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 110.565
+                    },
+                    "uuid": "578107db-7b3b-412c-bad9-009f85fff6ce"
+                },
+                {
+                    "description": "Arc of D2 on F.Silkscreen",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 108.0
+                    },
+                    "uuid": "a49275a6-1714-45a1-94e2-59beb9a20810"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'TX' on F.Silkscreen",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 104.565
+                    },
+                    "uuid": "b0aa0c23-1a87-4d9f-8bd6-fe66aaaf1153"
+                },
+                {
+                    "description": "Reference field of D2",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 105.04
+                    },
+                    "uuid": "f66b0809-79f7-4ea2-aeb4-6d209b82b265"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'SOLAR' on F.Silkscreen",
+                    "pos": {
+                        "x": 113.75,
+                        "y": 187.175
+                    },
+                    "uuid": "7d09a703-9b96-4f77-8ee0-f70e5539ef37"
+                },
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 113.75,
+                        "y": 187.78
+                    },
+                    "uuid": "d92fa589-eef6-4358-ae23-4da33feb006f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'LOAD CELLS' on F.Silkscreen",
+                    "pos": {
+                        "x": 163.25,
+                        "y": 187.175
+                    },
+                    "uuid": "76f1bef5-03a0-47d9-ab22-2ea7b15da07b"
+                },
+                {
+                    "description": "Reference field of J4",
+                    "pos": {
+                        "x": 163.25,
+                        "y": 187.78
+                    },
+                    "uuid": "79f740ff-7109-4d60-ad19-35a913b6f9fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'POD D-1' on F.Silkscreen",
+                    "pos": {
+                        "x": 179.25,
+                        "y": 187.175
+                    },
+                    "uuid": "54c488d8-824a-4dac-a421-807ffe43ffc3"
+                },
+                {
+                    "description": "Reference field of J6",
+                    "pos": {
+                        "x": 179.25,
+                        "y": 187.78
+                    },
+                    "uuid": "c960568e-1422-4185-9221-64a5b9052088"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'HIVE A-1' on F.Silkscreen",
+                    "pos": {
+                        "x": 131.25,
+                        "y": 187.175
+                    },
+                    "uuid": "022dbf1c-8aec-4b70-bbd3-7ba7a3da4cce"
+                },
+                {
+                    "description": "Reference field of J2",
+                    "pos": {
+                        "x": 131.25,
+                        "y": 187.78
+                    },
+                    "uuid": "ab2be07b-f609-4b18-92a7-cbcf178c05c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J3",
+                    "pos": {
+                        "x": 147.25,
+                        "y": 187.78
+                    },
+                    "uuid": "41a5d4ed-7f8d-400f-bf0e-5892a3b4f9a2"
+                },
+                {
+                    "description": "PCB text 'HIVE A-2' on F.Silkscreen",
+                    "pos": {
+                        "x": 147.25,
+                        "y": 187.175
+                    },
+                    "uuid": "5bb9c8b0-0d9c-4761-8389-6309399310d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J7",
+                    "pos": {
+                        "x": 195.25,
+                        "y": 187.78
+                    },
+                    "uuid": "e5312dae-da1e-44fa-ac94-c9d6b4a9ada0"
+                },
+                {
+                    "description": "PCB text 'POD D-2 I2S' on F.Silkscreen",
+                    "pos": {
+                        "x": 195.25,
+                        "y": 187.175
+                    },
+                    "uuid": "ffe1ba67-29f2-4096-86fe-f3ccc557ef23"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J5",
+                    "pos": {
+                        "x": 211.25,
+                        "y": 187.78
+                    },
+                    "uuid": "5b4aa6de-d049-4d24-ad69-ab5cd5e50883"
+                },
+                {
+                    "description": "PCB text 'ROOF LIGHT' on F.Silkscreen",
+                    "pos": {
+                        "x": 211.25,
+                        "y": 187.175
+                    },
+                    "uuid": "7db4e404-081a-4965-8290-9f2868c0aa49"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J8",
+                    "pos": {
+                        "x": 227.25,
+                        "y": 187.78
+                    },
+                    "uuid": "03ea75d2-5ad7-4268-a0f8-332b394e15c8"
+                },
+                {
+                    "description": "PCB text 'ENTRANCE E-1' on F.Silkscreen",
+                    "pos": {
+                        "x": 227.25,
+                        "y": 187.175
+                    },
+                    "uuid": "3abb4d8c-7916-46a4-a63d-8797b40e5e40"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J9",
+                    "pos": {
+                        "x": 243.25,
+                        "y": 187.78
+                    },
+                    "uuid": "ba4c37bf-1eb8-450a-a5e1-4b377f871276"
+                },
+                {
+                    "description": "PCB text 'ENTRANCE E-2' on F.Silkscreen",
+                    "pos": {
+                        "x": 243.25,
+                        "y": 187.175
+                    },
+                    "uuid": "c131b789-bf7e-4052-b3b1-c186be6ec6f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'Smart beehive LoRaWAN node' on B.Silkscreen",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 151.5
+                    },
+                    "uuid": "0df4cca3-e961-4a1c-a8d9-d1e1519f46a5"
+                },
+                {
+                    "description": "PTH pad 5 [/I2C_SCL] of U5",
+                    "pos": {
+                        "x": 184.0,
+                        "y": 152.16
+                    },
+                    "uuid": "13a1d748-7c5f-4a0c-a680-4009238037a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'HIVE NODE 2 CARRIER (RESEARCH)  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 148.0
+                    },
+                    "uuid": "96efeff3-ae74-461a-9fee-dd1c743a6f85"
+                },
+                {
+                    "description": "PTH pad 3 [+3V3] of U5",
+                    "pos": {
+                        "x": 184.0,
+                        "y": 147.08
+                    },
+                    "uuid": "a36c2f60-13ab-4934-92d2-b949abba742a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'HIVE NODE 2 CARRIER (RESEARCH)  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 148.0
+                    },
+                    "uuid": "96efeff3-ae74-461a-9fee-dd1c743a6f85"
+                },
+                {
+                    "description": "PTH pad 4 [+3V3] of U5",
+                    "pos": {
+                        "x": 184.0,
+                        "y": 149.62
+                    },
+                    "uuid": "bb00b6a8-5d13-40ad-a617-b919d5fa9881"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'Smart beehive LoRaWAN node' on B.Silkscreen",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 151.5
+                    },
+                    "uuid": "0df4cca3-e961-4a1c-a8d9-d1e1519f46a5"
+                },
+                {
+                    "description": "PTH pad 8 [/LC_E-] of U8",
+                    "pos": {
+                        "x": 166.86,
+                        "y": 152.54
+                    },
+                    "uuid": "a8f01ee4-0c66-4892-992c-32e0c0cc0558"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'HIVE NODE 2 CARRIER (RESEARCH)  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 148.0
+                    },
+                    "uuid": "96efeff3-ae74-461a-9fee-dd1c743a6f85"
+                },
+                {
+                    "description": "PTH pad 7 [GND] of U12",
+                    "pos": {
+                        "x": 222.0,
+                        "y": 149.24
+                    },
+                    "uuid": "453bbb7e-9f62-4db9-806f-633a977f679a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'HIVE NODE 2 CARRIER (RESEARCH)  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 148.0
+                    },
+                    "uuid": "96efeff3-ae74-461a-9fee-dd1c743a6f85"
+                },
+                {
+                    "description": "PTH pad 6 [GND] of U12",
+                    "pos": {
+                        "x": 222.0,
+                        "y": 146.7
+                    },
+                    "uuid": "0ee876e9-4d02-4ea7-b689-92efd1b8dd69"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

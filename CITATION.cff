@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this protocol, these devices or these scripts, please cite the article below."
+title: "PNR BeeHive Open: recording protocol and open-source beehive monitoring devices"
+authors:
+  - family-names: Nouri
+    given-names: Nabil Abdelkader
+    affiliation: "University of Djelfa (Ziane Achour), Algeria"
+license: MIT
+keywords:
+  - precision beekeeping
+  - recording protocol
+  - LoRaWAN
+  - open hardware
+preferred-citation:
+  type: article
+  title: "A hardware-independent recording protocol for interoperable precision beekeeping data: cross-climate evaluation and open-source LoRaWAN devices"
+  authors:
+    - family-names: Nouri
+      given-names: Nabil Abdelkader
+  journal: "Computers and Electronics in Agriculture"
+  status: submitted
+  year: 2026

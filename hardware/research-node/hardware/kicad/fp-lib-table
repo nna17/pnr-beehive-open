@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "HiveNode2")(type "KiCad")(uri "${KIPRJMOD}/HiveNode2.pretty")(options "")(descr "Hive Node 2 module sockets"))
+)

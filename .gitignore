@@ -1,0 +1,30 @@
+# Public datasets are downloaded locally, not redistributed
+raw/
+
+# Secrets
+.env
+.env.*
+!.env.example
+**/lorawan_keys.local.h
+
+# Build outputs and dependencies
+node_modules/
+.next/
+.pio/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+hardware/**/enclosure/build/
+hardware/**/enclosure/renders/
+
+# KiCad local files
+*.lck
+*.kicad_prl
+*-backups/
+fp-info-cache
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

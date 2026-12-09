@@ -1,0 +1,1197 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-01T20:25:17",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 174.0
+                    },
+                    "uuid": "c60943a6-2cd3-4b69-b2c6-a98020238c05"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 147.0
+                    },
+                    "uuid": "8fac8dd7-8d8f-49a2-b32f-80e22fb7a198"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 154.0
+                    },
+                    "uuid": "087b8c93-6a67-4672-9494-773525e2f901"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 231.0,
+                        "y": 114.0
+                    },
+                    "uuid": "41b1aa7b-d592-44af-be7e-dda083535d58"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 152.0
+                    },
+                    "uuid": "8e094c39-0b1a-4ada-a6b2-8ba4924eb1b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 174.0
+                    },
+                    "uuid": "cfffe862-9b34-46f4-8ec5-b6e6ec2fe3cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 117.0,
+                        "y": 164.0
+                    },
+                    "uuid": "e77e7d5a-fd81-4c2f-ad78-492569300a1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 192.0
+                    },
+                    "uuid": "02b3388c-bf37-4846-a27e-05856b547c1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 192.0
+                    },
+                    "uuid": "a630826c-449f-4199-8f51-8a259d676159"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 192.0
+                    },
+                    "uuid": "13e6b40f-1db2-4003-aca1-fdf9a6b96894"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 192.0
+                    },
+                    "uuid": "f4c33e92-db44-42da-8e7e-3d4d81956fe0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 174.0,
+                        "y": 192.0
+                    },
+                    "uuid": "30ab6f1a-ae18-4ceb-b580-9bcba564bb6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 192.0
+                    },
+                    "uuid": "ea7b4cd6-168c-4a45-974c-2c10c79eb78e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 206.0,
+                        "y": 192.0
+                    },
+                    "uuid": "0a329387-9601-454d-b229-022f729efca1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 222.0,
+                        "y": 192.0
+                    },
+                    "uuid": "a856a6db-094d-42b3-b6da-8b3a95110f41"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(J8-Pin_4-Pad4))",
+            "items": [
+                {
+                    "description": "PTH pad 4 [<no net>] of J8",
+                    "pos": {
+                        "x": 232.5,
+                        "y": 192.0
+                    },
+                    "uuid": "7bfe414c-4f41-4200-8a0f-65369c6e3e34"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 206.0,
+                        "y": 108.0
+                    },
+                    "uuid": "fc637ee3-b4be-4258-9765-a629e756f758"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Footprint attributes don't match symbol: 'Do not populate' settings differ",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 206.0,
+                        "y": 114.0
+                    },
+                    "uuid": "c8d27e85-6469-4c0b-8344-dcb04102fe7f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Footprint attributes don't match symbol: 'Do not populate' settings differ",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 206.0,
+                        "y": 120.0
+                    },
+                    "uuid": "b8de7e97-8867-4341-9de9-04b1388e44c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 188.0,
+                        "y": 108.0
+                    },
+                    "uuid": "d9185f62-e6fd-4d84-8a08-4ad79ba57334"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 188.0,
+                        "y": 114.0
+                    },
+                    "uuid": "7933f8db-c6a1-403d-b144-4a7b02c153e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R6",
+                    "pos": {
+                        "x": 218.0,
+                        "y": 108.0
+                    },
+                    "uuid": "c795a111-fd18-42a3-b7da-9f0172a44d23"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R7",
+                    "pos": {
+                        "x": 218.0,
+                        "y": 114.0
+                    },
+                    "uuid": "9b20dd19-2168-44c0-b0fc-4167a43fd285"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 218.0,
+                        "y": 120.0
+                    },
+                    "uuid": "c2b64ce0-5711-462e-8ab6-740bd8e0c354"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 140.0,
+                        "y": 138.0
+                    },
+                    "uuid": "97144847-f5f7-4cf6-bde5-8d1773b2fa9e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-~{CHG}-Pad5))",
+            "items": [
+                {
+                    "description": "PTH pad 5 [<no net>] of U1",
+                    "pos": {
+                        "x": 129.84,
+                        "y": 138.0
+                    },
+                    "uuid": "619da985-ce4c-4ad6-ba30-228892d3e4ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-~{PGOOD}-Pad6))",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U1",
+                    "pos": {
+                        "x": 127.3,
+                        "y": 138.0
+                    },
+                    "uuid": "698f2b5b-84de-4baa-aabf-6b7f9b27a9a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-~{CE}-Pad7))",
+            "items": [
+                {
+                    "description": "PTH pad 7 [<no net>] of U1",
+                    "pos": {
+                        "x": 124.76,
+                        "y": 138.0
+                    },
+                    "uuid": "bb9fa590-2b0e-4e62-8cd8-65b8e6ad36cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-ISET-Pad8))",
+            "items": [
+                {
+                    "description": "PTH pad 8 [<no net>] of U1",
+                    "pos": {
+                        "x": 122.22,
+                        "y": 138.0
+                    },
+                    "uuid": "e029b15c-465e-4f68-b5fa-a265e0ed968c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 156.0,
+                        "y": 124.0
+                    },
+                    "uuid": "6532dc9e-b4c6-4e0f-8554-bb52cdac6626"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U3-INT-Pad5))",
+            "items": [
+                {
+                    "description": "PTH pad 5 [<no net>] of U3",
+                    "pos": {
+                        "x": 166.16,
+                        "y": 124.0
+                    },
+                    "uuid": "0d975472-9c10-41ec-a83f-9853a1b39111"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U3-QSTRT-Pad6))",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U3",
+                    "pos": {
+                        "x": 168.7,
+                        "y": 124.0
+                    },
+                    "uuid": "5b4763ad-ddef-438a-a3cd-ebb5a0e93bed"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 106.0
+                    },
+                    "uuid": "18f73bcd-525f-48fa-bff3-14a26c8f9984"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U4-BLE_RF-Pad22))",
+            "items": [
+                {
+                    "description": "PTH pad 22 [<no net>] of U4",
+                    "pos": {
+                        "x": 182.54,
+                        "y": 131.4
+                    },
+                    "uuid": "ad9927f3-73e8-40d4-a3ab-b7f181d1f449"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 204.0,
+                        "y": 144.0
+                    },
+                    "uuid": "53f3082a-f75b-417c-a615-587244f8f2d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U7",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 146.0
+                    },
+                    "uuid": "4392afb3-6e72-4714-bc4d-c659843d0b06"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U13",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 148.0
+                    },
+                    "uuid": "51d595f3-1087-4c0e-b0d5-e2f1f89a5f97"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'PNR item' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U14",
+                    "pos": {
+                        "x": 170.0,
+                        "y": 148.0
+                    },
+                    "uuid": "ab2ee308-a46e-428e-ba9f-ca9598c52bd5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 246.0,
+                        "y": 196.0
+                    },
+                    "uuid": "199b5da7-4649-4e7b-81e5-1d9aa9913d68"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 246.0,
+                        "y": 104.0
+                    },
+                    "uuid": "aef31435-6376-417c-bf37-335a6bbc2a0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 196.0
+                    },
+                    "uuid": "be06579b-6251-4d1a-a24a-5ea071dec9ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 104.0
+                    },
+                    "uuid": "f4543133-89f2-4559-b7e2-d5673cfb3d8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        }
+    ],
+    "source": "WeatherStation.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "eb407179-3596-46c4-ad83-101c23360213"
+                },
+                {
+                    "description": "Reference field of H2",
+                    "pos": {
+                        "x": 246.0,
+                        "y": 99.85
+                    },
+                    "uuid": "3fcb5de0-118e-4405-be45-1e187233ac35"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "eb407179-3596-46c4-ad83-101c23360213"
+                },
+                {
+                    "description": "Reference field of H1",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 99.85
+                    },
+                    "uuid": "1b4e7ebe-1717-4818-b80a-97f6b6f565ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'SOLAR' on F.Silkscreen",
+                    "pos": {
+                        "x": 113.75,
+                        "y": 187.175
+                    },
+                    "uuid": "12b096f4-e806-4cb6-9c92-2c08e70a6849"
+                },
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 113.75,
+                        "y": 187.78
+                    },
+                    "uuid": "4dfa5439-2792-4134-84e2-8e8886d7479e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'SHIELD T/RH' on F.Silkscreen",
+                    "pos": {
+                        "x": 131.25,
+                        "y": 187.175
+                    },
+                    "uuid": "44be45cb-eec6-43b0-8dc2-7a4ddf3b1bcf"
+                },
+                {
+                    "description": "Reference field of J2",
+                    "pos": {
+                        "x": 131.25,
+                        "y": 187.78
+                    },
+                    "uuid": "850bb668-a40d-4e47-817b-9fd51f0783bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J3",
+                    "pos": {
+                        "x": 147.25,
+                        "y": 187.78
+                    },
+                    "uuid": "3249a263-02d3-44c1-99be-6fa3ebe6a4f3"
+                },
+                {
+                    "description": "PCB text 'LIGHT' on F.Silkscreen",
+                    "pos": {
+                        "x": 147.25,
+                        "y": 187.175
+                    },
+                    "uuid": "fdc44ae0-03a1-4d3f-a0de-c097e9c44df5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J4",
+                    "pos": {
+                        "x": 163.25,
+                        "y": 187.78
+                    },
+                    "uuid": "67e811ad-b9bd-4110-85f7-3785ba3e46db"
+                },
+                {
+                    "description": "PCB text 'RG-15' on F.Silkscreen",
+                    "pos": {
+                        "x": 163.25,
+                        "y": 187.175
+                    },
+                    "uuid": "770b768f-8ae4-4919-800e-63e955fc7c01"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J5",
+                    "pos": {
+                        "x": 179.25,
+                        "y": 187.78
+                    },
+                    "uuid": "2950c4f4-b5e2-4926-af60-2b3f5b830df6"
+                },
+                {
+                    "description": "PCB text 'RAIN/WIND' on F.Silkscreen",
+                    "pos": {
+                        "x": 179.25,
+                        "y": 187.175
+                    },
+                    "uuid": "e3bf523b-e6fb-43b7-9845-1e4bd04b023e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J6",
+                    "pos": {
+                        "x": 195.25,
+                        "y": 187.78
+                    },
+                    "uuid": "47044a2b-5871-4103-a634-abf20f516b2d"
+                },
+                {
+                    "description": "PCB text 'PM2.5' on F.Silkscreen",
+                    "pos": {
+                        "x": 195.25,
+                        "y": 187.175
+                    },
+                    "uuid": "b9556f99-470f-4769-8c43-4105979d04f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of U4",
+                    "pos": {
+                        "x": 181.27,
+                        "y": 103.62
+                    },
+                    "uuid": "26da17a4-d775-47ec-80eb-05ec8bf27aff"
+                },
+                {
+                    "description": "PCB text 'TO RAK19001' on F.Silkscreen",
+                    "pos": {
+                        "x": 181.275,
+                        "y": 103.005
+                    },
+                    "uuid": "390c4279-36d6-4aa3-87b1-7a8091c60c8d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'SOIL/LEAF' on F.Silkscreen",
+                    "pos": {
+                        "x": 211.25,
+                        "y": 187.175
+                    },
+                    "uuid": "84c7eec6-386a-45a7-bbf1-85c12aab1c68"
+                },
+                {
+                    "description": "Reference field of J7",
+                    "pos": {
+                        "x": 211.25,
+                        "y": 187.78
+                    },
+                    "uuid": "fbadb153-9222-4727-a370-da057bf6e7e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'SOIL TEMP' on F.Silkscreen",
+                    "pos": {
+                        "x": 227.25,
+                        "y": 187.175
+                    },
+                    "uuid": "24da7d68-cda7-4b4f-a651-59726ab20ad5"
+                },
+                {
+                    "description": "Reference field of J8",
+                    "pos": {
+                        "x": 227.25,
+                        "y": 187.78
+                    },
+                    "uuid": "6b41bfa7-c5c7-4d2b-a827-98512245a0b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'TX' on F.Silkscreen",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 104.565
+                    },
+                    "uuid": "5f7dc715-cf35-4d01-99f8-5361a75d9903"
+                },
+                {
+                    "description": "Reference field of D2",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 105.04
+                    },
+                    "uuid": "97c16a30-12a5-47f1-9c8b-d8d1426aa970"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Arc of D2 on F.Silkscreen",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 108.0
+                    },
+                    "uuid": "962494c2-c98f-4391-abe2-6ddc5c7b1403"
+                },
+                {
+                    "description": "PCB text 'JOIN' on F.Silkscreen",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 110.565
+                    },
+                    "uuid": "b9fa47f1-ec59-4fa9-99ce-9270c6656f16"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'JOIN' on F.Silkscreen",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 110.565
+                    },
+                    "uuid": "b9fa47f1-ec59-4fa9-99ce-9270c6656f16"
+                },
+                {
+                    "description": "Reference field of D3",
+                    "pos": {
+                        "x": 200.27,
+                        "y": 111.04
+                    },
+                    "uuid": "d0a4f99b-6c6d-4c84-94e6-29ab708aa5ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'Apiary weather station - LoRaWAN' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 151.5
+                    },
+                    "uuid": "c5b29003-0d2f-4276-8e22-eaef29450cd6"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C5",
+                    "pos": {
+                        "x": 192.5,
+                        "y": 152.0
+                    },
+                    "uuid": "7e7c57c9-2dee-47d9-8920-e5a9bfed21d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'Apiary weather station - LoRaWAN' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 151.5
+                    },
+                    "uuid": "c5b29003-0d2f-4276-8e22-eaef29450cd6"
+                },
+                {
+                    "description": "PTH pad 1 [/5V] of C5",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 152.0
+                    },
+                    "uuid": "069ae1f5-b3d0-49a2-9fe5-ef6626efe23a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'APIARY WEATHER STATION CARRIER  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 148.0
+                    },
+                    "uuid": "2978a31c-a460-44bc-9ec1-71fb267f99db"
+                },
+                {
+                    "description": "PTH pad 1 [/5V] of U14",
+                    "pos": {
+                        "x": 170.0,
+                        "y": 148.0
+                    },
+                    "uuid": "a50c5789-0b2e-46fa-b19e-9a284c4133e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'Apiary weather station - LoRaWAN' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 151.5
+                    },
+                    "uuid": "c5b29003-0d2f-4276-8e22-eaef29450cd6"
+                },
+                {
+                    "description": "PTH pad 2 [/PM_EN] of U14",
+                    "pos": {
+                        "x": 170.0,
+                        "y": 150.54
+                    },
+                    "uuid": "acc3d075-74e7-4e34-9d39-5137324eedaa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'Apiary weather station - LoRaWAN' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 151.5
+                    },
+                    "uuid": "c5b29003-0d2f-4276-8e22-eaef29450cd6"
+                },
+                {
+                    "description": "PTH pad 3 [GND] of U14",
+                    "pos": {
+                        "x": 170.0,
+                        "y": 153.08
+                    },
+                    "uuid": "4fbbba96-1261-478a-98d8-85346002d3bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'APIARY WEATHER STATION CARRIER  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 148.0
+                    },
+                    "uuid": "2978a31c-a460-44bc-9ec1-71fb267f99db"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of U5",
+                    "pos": {
+                        "x": 204.0,
+                        "y": 146.54
+                    },
+                    "uuid": "1bfbfb03-cf8b-4f70-bc71-71c126637420"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'APIARY WEATHER STATION CARRIER  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 148.0
+                    },
+                    "uuid": "2978a31c-a460-44bc-9ec1-71fb267f99db"
+                },
+                {
+                    "description": "PTH pad 3 [/I2C_SCL] of U5",
+                    "pos": {
+                        "x": 204.0,
+                        "y": 149.08
+                    },
+                    "uuid": "48b38302-9f46-432c-889b-67a3b5535c48"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'APIARY WEATHER STATION CARRIER  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 148.0
+                    },
+                    "uuid": "2978a31c-a460-44bc-9ec1-71fb267f99db"
+                },
+                {
+                    "description": "PTH pad 1 [/VSYS] of U13",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 148.0
+                    },
+                    "uuid": "62c85c66-33c7-4eee-bf84-54116b78f296"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'APIARY WEATHER STATION CARRIER  -  PNR 2023  -  rev 0.1' on B.Silkscreen",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 148.0
+                    },
+                    "uuid": "2978a31c-a460-44bc-9ec1-71fb267f99db"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C2",
+                    "pos": {
+                        "x": 131.0,
+                        "y": 147.0
+                    },
+                    "uuid": "88c73a75-54aa-40f2-b6d7-095914c686a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

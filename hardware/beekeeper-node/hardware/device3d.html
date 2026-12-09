@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive Node 1 3D</title>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2024; font-family: system-ui, sans-serif; color: #eee; }
+  canvas { display: block; }
+  .card { position: absolute; z-index: 10; background: rgba(18, 20, 22, 0.86); padding: 12px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+  .card h1 { font-size: 15px; margin: 0 0 2px; color: #f5c518; }
+  .card h2 { font-size: 11px; margin: 10px 0 4px; color: #9aa; font-weight: normal; text-transform: uppercase; letter-spacing: .06em; }
+  #hud { top: 12px; left: 12px; width: 230px; display: flex; flex-direction: column; gap: 6px; }
+  #hud .sub { font-size: 12px; color: #aaa; margin-bottom: 4px; }
+  button { background: #2b2e31; color: #eee; border: 1px solid #4a4f54; border-radius: 6px; padding: 6px 10px; cursor: pointer; text-align: left; font-size: 13px; }
+  button:hover, button.on { background: #f5c518; color: #111; }
+  #info { top: 12px; right: 12px; width: 290px; display: none; font-size: 13px; line-height: 1.45; }
+  #info .item { font-size: 12px; color: #aaa; }
+  #info ul { margin: 4px 0 0; padding-left: 18px; }
+  #legend { bottom: 12px; left: 12px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px; max-width: calc(100% - 48px); }
+  .sw { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .lbl { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: auto; cursor: pointer;
+         background: rgba(15,15,15,.75); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,.18); }
+  .lbl.ext { background: rgba(60,45,10,.85); border-color: #f5c518; }
+  .lbl.sel { background: #f5c518; color: #111; }
+</style>
+</head>
+<body>
+<div id="labels"></div>
+<div id="hud" class="card">
+  <h1>🐝 Hive Node 1 (basic)</h1>
+  <div class="sub">PNR 2023 · RAK4631 LoRaWAN node · 3D assembly</div>
+  <button id="bLid" class="on">Lid open</button>
+  <button id="bExplode">Exploded view</button>
+  <button id="bXray">See-through walls</button>
+  <button id="bWires" class="on">Wiring</button>
+  <button id="bLabels" class="on">Labels</button>
+  <button id="bSpin">Auto-rotate</button>
+  <div class="sub" style="margin-top:6px">Click a part for details. Drag to rotate, scroll to zoom.</div>
+</div>
+<div id="info" class="card"></div>
+<div id="legend" class="card">
+  <span><span class="sw" style="background:#e53935"></span>3V3 / battery +</span>
+  <span><span class="sw" style="background:#222;border:1px solid #777"></span>GND</span>
+  <span><span class="sw" style="background:#ff9800"></span>VSYS (fused)</span>
+  <span><span class="sw" style="background:#1e88e5"></span>I2C SDA</span>
+  <span><span class="sw" style="background:#fdd835"></span>I2C SCL</span>
+  <span><span class="sw" style="background:#f5f5f5"></span>1-Wire</span>
+  <span><span class="sw" style="background:#43a047"></span>HX711 control</span>
+  <span><span class="sw" style="background:#ab47bc"></span>Interrupt / LEDs</span>
+  <span><span class="sw" style="background:#9e9e9e"></span>RF coax</span>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// Units: millimetres. Enclosure 150 x 100 x 70 (x, z, y), floor top at y = 3.
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#1c2024');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 1, 5000);
+camera.position.set(40, 330, 230);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 5, 10);
+controls.enableDamping = true;
+controls.maxPolarAngle = 1.55;
+controls.minDistance = 80;
+controls.maxDistance = 900;
+controls.autoRotateSpeed = 1.2;
+
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(150, 300, 200);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 260, bottom: -260, near: 10, far: 900 });
+sun.shadow.bias = -0.0005;
+scene.add(sun, new THREE.HemisphereLight(0xdde8ff, 0x3a3020, 0.6));
+
+// Workbench
+const bench = new THREE.Mesh(new THREE.BoxGeometry(900, 20, 600),
+  new THREE.MeshStandardMaterial({ map: woodTex(), roughness: 0.8 }));
+bench.position.y = -10; bench.receiveShadow = true; scene.add(bench);
+
+// ---------- helpers ----------
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function woodTex() {
+  const t = canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = '#8a6a48'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) {
+      g.strokeStyle = `rgba(${60 + Math.random() * 40},${40 + Math.random() * 25},20,${0.15 + Math.random() * 0.2})`;
+      g.lineWidth = 1 + Math.random() * 3;
+      const y = Math.random() * h;
+      g.beginPath(); g.moveTo(0, y);
+      for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 4);
+      g.stroke();
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
+  return t;
+}
+// PCB top texture: solder mask colour, silkscreen title, header holes, chips
+function pcbTex(color, title, sub, chips = []) {
+  return canvasTex(512, 384, (g, w, h) => {
+    g.fillStyle = color; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 3;
+    for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(Math.random() * w, Math.random() * h); g.lineTo(Math.random() * w, Math.random() * h); g.stroke(); }
+    g.fillStyle = '#d9b44a';
+    for (let x = 30; x < w - 20; x += 34) { g.beginPath(); g.arc(x, 24, 9, 0, 7); g.fill(); }
+    g.fillStyle = '#222';
+    for (let x = 30; x < w - 20; x += 34) { g.beginPath(); g.arc(x, 24, 4, 0, 7); g.fill(); }
+    for (const [cx, cy, cw, ch] of chips) { g.fillStyle = '#151515'; g.fillRect(cx * w, cy * h, cw * w, ch * h); }
+    g.fillStyle = '#fff'; g.textAlign = 'center';
+    g.font = 'bold 44px sans-serif'; g.fillText(title, w / 2, h * 0.78);
+    g.font = '26px sans-serif'; g.fillText(sub, w / 2, h * 0.9);
+  });
+}
+
+const parts = {};          // id -> { group, data, home }
+const pickables = [];
+const labelsEl = document.getElementById('labels');
+
+function addPart(id, data, group) {
+  group.position.set(data.x, data.y ?? 3, data.z);
+  group.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.userData.part = id; pickables.push(m); } });
+  scene.add(group);
+  const el = document.createElement('div');
+  el.className = 'lbl' + (data.ext ? ' ext' : '');
+  el.textContent = data.short || data.name;
+  el.onclick = () => select(id);
+  labelsEl.appendChild(el);
+  parts[id] = { group, data, home: group.position.clone(), el, lift: data.lift ?? 0 };
+}
+
+function board(w, d, color, title, sub, chips, standoff = 5) {
+  const g = new THREE.Group();
+  const top = new THREE.MeshStandardMaterial({ map: pcbTex(color, title, sub, chips), roughness: 0.5 });
+  const side = new THREE.MeshStandardMaterial({ color, roughness: 0.6 });
+  const pcb = new THREE.Mesh(new THREE.BoxGeometry(w, 1.6, d), [side, side, top, side, side, side]);
+  pcb.position.y = standoff + 0.8; g.add(pcb);
+  const so = new THREE.MeshStandardMaterial({ color: '#c9b37a', metalness: 0.8, roughness: 0.3 });
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, standoff, 8), so);
+    s.position.set(sx * (w / 2 - 3), standoff / 2, sz * (d / 2 - 3)); g.add(s);
+  }
+  // pin header strip along the back edge
+  const hdr = new THREE.Mesh(new THREE.BoxGeometry(w * 0.8, 2.5, 2.5), new THREE.MeshStandardMaterial({ color: '#111' }));
+  hdr.position.set(0, standoff + 2.9, -d / 2 + 3); g.add(hdr);
+  g.userData.top = standoff + 1.6;
+  return g;
+}
+
+const M = {
+  black: new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.55 }),
+  steel: new THREE.MeshStandardMaterial({ color: '#c8ccd0', metalness: 0.9, roughness: 0.25 }),
+  gold: new THREE.MeshStandardMaterial({ color: '#d4af37', metalness: 1, roughness: 0.25 }),
+  green: new THREE.MeshStandardMaterial({ color: '#1e8f3e', roughness: 0.5 }),
+  shield: new THREE.MeshStandardMaterial({ color: '#b9bec4', metalness: 0.85, roughness: 0.3 })
+};
+
+// ---------- Enclosure (IP67 ABS 150x100x70, hinged lid) ----------
+const wallMat = new THREE.MeshStandardMaterial({ color: '#1a1a1a', roughness: 0.45, transparent: true, opacity: 1 });
+const enclosure = new THREE.Group();
+const W = 150, D = 100, H = 70, T = 3;
+[[W, T, D, 0, T / 2, 0], [W, H, T, 0, H / 2, -D / 2 + T / 2], [W, H, T, 0, H / 2, D / 2 - T / 2],
+ [T, H, D, -W / 2 + T / 2, H / 2, 0], [T, H, D, W / 2 - T / 2, H / 2, 0]].forEach(([w, h, d, x, y, z]) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; enclosure.add(m);
+});
+// lid pivots on the back edge
+const lidPivot = new THREE.Group(); lidPivot.position.set(0, H, -D / 2);
+const lid = new THREE.Mesh(new THREE.BoxGeometry(W, 6, D), wallMat);
+lid.position.set(0, 3, D / 2); lid.castShadow = true; lidPivot.add(lid);
+const gasket = new THREE.Mesh(new THREE.BoxGeometry(W - 8, 1.2, D - 8), new THREE.MeshStandardMaterial({ color: '#555', roughness: 0.9 }));
+gasket.position.set(0, -0.4, D / 2); lidPivot.add(gasket);
+enclosure.add(lidPivot);
+// hinges + latches
+for (const x of [-45, 45]) {
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 18, 12), M.black);
+  h.rotation.z = Math.PI / 2; h.position.set(x, H, -D / 2 - 2); enclosure.add(h);
+  const l = new THREE.Mesh(new THREE.BoxGeometry(16, 14, 4), M.black);
+  l.position.set(x, H - 6, D / 2 + 2); enclosure.add(l);
+}
+scene.add(enclosure);
+
+// ---------- Parts ----------
+const PART_DATA = {
+  rak: { name: 'RAK4631 + RAK19001', short: 'RAK4631 + RAK19001 base', item: '1, 2', x: 25, z: -20,
+    role: 'Brain + LoRaWAN radio. nRF52840 MCU and SX1262 868 MHz transceiver plugged into the dual-IO base board.',
+    conns: ['P3 input ← VSYS (fused bq24074 OUT), selector = non-rechargeable', 'I2C1 → gauge, LIS3DH, SHT31 int/ext',
+            'IO1 1-Wire · IO2 HX power · IO3/IO4 HX711 · IO5 red LED · IO6 LIS3DH INT1 · AIN1 lid', 'U.FL LoRa → RP-SMA pigtail → antenna'] },
+  bq: { name: 'bq24074 solar charger', item: '17', x: -50, z: 16,
+    role: 'Charges the Li-ion cell from the 5 V panel (handles ~6 V open-circuit) and powers the node through its power-path OUT.',
+    conns: ['IN ← solar panel via IP68 connector + 1N5819', 'BAT ↔ MAX17048 ↔ battery', 'OUT → 1 A fuse → RAK19001 P3', 'TS ← battery NTC (optional)'] },
+  gauge: { name: 'MAX17048 fuel gauge', item: '7', x: -22, z: 16,
+    role: 'Measures battery voltage, state of charge and charge rate (%/h).', conns: ['JST pass-through between battery and bq24074', 'I2C 0x36'] },
+  sw: { name: 'Load switch', item: '24', x: 2, z: 16,
+    role: 'Powers the HX711 and load cells only during weighing (~1.5 s every 5 min).', conns: ['EN ← IO2', 'VIN ← 3V3', 'VOUT → HX711 VCC (10 µF + 100 nF)'] },
+  hx: { name: 'HX711 load-cell amplifier', item: '5', x: 27, z: 16,
+    role: '24-bit ADC for the 4 × 50 kg load-cell bridge under the hive (200 kg).', conns: ['DT → IO3, SCK → IO4', 'E+/E−/A+/A− → terminal C → load cells'] },
+  acc: { name: 'LIS3DH accelerometer', item: '6', x: 55, z: 16,
+    role: 'Tilt angle + knock/theft wake-up interrupt.', conns: ['I2C 0x18', 'INT1 → IO6'] },
+  bat: { name: 'Li-ion 1S battery pack 6000 mAh', short: 'Li-ion 1S battery', item: '22, 23', x: -40, z: -20,
+    role: 'Protected 1S pack. ~4–5 mAh/day consumption → more than a year without sun.', conns: ['→ protection board → MAX17048 → bq24074 BAT'] },
+  ds2: { name: 'DS18B20 #2 (electronics temperature)', short: 'DS18B20 #2', item: '4', x: -8, z: -2, y: 3,
+    role: 'Watches the enclosure temperature (sun heating, battery safety).', conns: ['1-Wire on IO1 with 4.7 kΩ pull-up'] },
+  leds: { name: 'Status LEDs (green / blue / red)', short: 'Status LEDs', item: '—', x: 60, z: -38,
+    role: 'Blue = joined, green = uplink sent, red = error / low battery. Only active 30 min after reset and while the hive lid is open.',
+    conns: ['LED1 / LED2 / IO5 through 1 kΩ'] },
+  tbA1: { name: 'Terminal A-1 (cable A, hive)', short: 'Term. A-1', item: '13', x: -30, z: 38, conns: ['3V3, GND, SDA, SCL → SHT31 inside the brood box'] },
+  tbA2: { name: 'Terminal A-2 (cable A, hive)', short: 'Term. A-2', item: '13', x: -8, z: 38, conns: ['1-Wire → DS18B20 #1, LID → reed switch, GND'] },
+  tbB: { name: 'Terminal B (cable B, outside)', short: 'Term. B', item: '13', x: 18, z: 38, conns: ['3V3, GND, SDA, SCL → SHT31 (0x45) in the radiation shield'] },
+  tbC: { name: 'Terminal C (cable C, load cells)', short: 'Term. C', item: '13', x: 45, z: 38, conns: ['E+, E−, A+, A− → 4 load cells (ring wiring)'] },
+  ant: { name: '868 MHz antenna (RP-SMA)', short: '868 MHz antenna', item: '9, 10', x: 75, z: -15, y: 45, ext: true,
+    role: 'LoRaWAN uplink to the RAK7268 gateway. Never power the node without it.', conns: ['RP-SMA bulkhead ← U.FL pigtail ← RAK4631 LoRa port'] }
+};
+
+// RAK19001 base + RAK4631 core with RF shield
+{
+  const d = PART_DATA.rak;
+  const g = board(50, 45, '#1d4fa0', 'RAK19001', 'WisBlock dual IO base', [[0.05, 0.75, 0.2, 0.12]]);
+  const core = new THREE.Mesh(new THREE.BoxGeometry(20, 1.2, 30), new THREE.MeshStandardMaterial({ map: pcbTex('#1b1b1b', 'RAK4631', 'nRF52840 + SX1262'), roughness: 0.5 }));
+  core.position.set(-8, g.userData.top + 3, 2); g.add(core);
+  const can = new THREE.Mesh(new THREE.BoxGeometry(16, 2.5, 18), M.shield);
+  can.position.set(-8, g.userData.top + 5, 4); g.add(can);
+  const sel = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 3.5), M.black);   // battery selector switch
+  sel.position.set(18, g.userData.top + 1.5, 18); g.add(sel);
+  const ufl = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 1.5, 12), M.gold);
+  ufl.position.set(1, g.userData.top + 4.3, -10); g.add(ufl);
+  addPart('rak', d, g);
+}
+// Adafruit-style breakout boards
+addPart('bq', PART_DATA.bq, board(30, 22, '#121212', 'bq24074', 'Solar LiPo charger', [[0.38, 0.35, 0.22, 0.22]], 4));
+addPart('gauge', PART_DATA.gauge, board(22, 18, '#121212', 'MAX17048', 'Fuel gauge', [[0.4, 0.4, 0.2, 0.2]], 4));
+addPart('sw', PART_DATA.sw, board(14, 12, '#0d47a1', 'LOAD SW', 'P-MOS', [[0.35, 0.4, 0.3, 0.25]], 4));
+addPart('hx', PART_DATA.hx, board(30, 20, '#1b5e20', 'HX711', '24-bit ADC', [[0.3, 0.38, 0.4, 0.25]], 4));
+addPart('acc', PART_DATA.acc, board(20, 18, '#4a148c', 'LIS3DH', '3-axis accel', [[0.38, 0.4, 0.24, 0.24]], 4));
+
+// Battery pack: two 18650 cells in blue shrink wrap
+{
+  const g = new THREE.Group();
+  const wrap = new THREE.MeshStandardMaterial({ map: canvasTex(512, 256, (c, w, h) => {
+    c.fillStyle = '#1565c0'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#fff'; c.font = 'bold 40px sans-serif'; c.textAlign = 'center';
+    c.fillText('Li-ion 1S 3.7 V', w / 2, h / 2 - 10); c.font = '30px sans-serif'; c.fillText('6000 mAh · protected', w / 2, h / 2 + 34);
+  }), roughness: 0.35 });
+  const pack = new THREE.Mesh(new THREE.BoxGeometry(68, 19, 38), [wrap, wrap, wrap, wrap, wrap, wrap]);
+  pack.position.y = 9.5; g.add(pack);
+  const pcm = new THREE.Mesh(new THREE.BoxGeometry(4, 15, 30), new THREE.MeshStandardMaterial({ color: '#2e7d32' }));
+  pcm.position.set(36, 9.5, 0); g.add(pcm);
+  addPart('bat', PART_DATA.bat, g);
+}
+// DS18B20 probe lying on the floor
+{
+  const g = new THREE.Group();
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 35, 16), M.steel);
+  tube.rotation.z = Math.PI / 2; tube.position.y = 3; g.add(tube);
+  addPart('ds2', PART_DATA.ds2, g);
+}
+// LED strip
+const ledMats = ['#22ff66', '#3d7bff', '#ff3030'].map((c) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.2, transparent: true, opacity: 0.9 }));
+{
+  const g = board(18, 8, '#0b0b0b', '', '', [], 4);
+  ledMats.forEach((m, i) => {
+    const led = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 4, 12), m);
+    led.position.set(-5 + i * 5, g.userData.top + 2, 0); g.add(led);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), m);
+    dome.position.set(-5 + i * 5, g.userData.top + 4, 0); g.add(dome);
+  });
+  addPart('leds', PART_DATA.leds, g);
+}
+// Pluggable 4-way terminal blocks
+for (const id of ['tbA1', 'tbA2', 'tbB', 'tbC']) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(16, 10, 9), M.green);
+  body.position.y = 5; g.add(body);
+  for (let i = 0; i < 4; i++) {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 1.2, 12), M.steel);
+    s.position.set(-5.25 + i * 3.5, 10.4, -1.5); g.add(s);
+  }
+  addPart(id, PART_DATA[id], g);
+}
+// Antenna on the right wall via RP-SMA bulkhead
+{
+  const g = new THREE.Group();
+  const nut = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 6, 6), M.gold);
+  nut.rotation.z = Math.PI / 2; nut.position.x = 3; g.add(nut);
+  const knuckle = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 14, 16), M.black);
+  knuckle.rotation.z = Math.PI / 2; knuckle.position.x = 12; g.add(knuckle);
+  const whip = new THREE.Mesh(new THREE.CylinderGeometry(5, 6, 190, 20), M.black);
+  whip.position.set(19, 95, 0); g.add(whip);
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(5, 16, 8), M.black);
+  tip.position.set(19, 190, 0); g.add(tip);
+  addPart('ant', PART_DATA.ant, g);
+}
+
+// Cable glands on the front wall + outgoing cables
+const EXT = [
+  { x: -50, name: 'Solar panel 5 V 4.5 W', color: '#222', end: [-260, -2, 230] },
+  { x: -22, name: 'Cable A → inside the hive (SHT31, DS18B20 #1, reed)', color: '#333', end: [-90, -2, 300] },
+  { x: 8, name: 'Cable B → radiation shield (SHT31 0x45)', color: '#333', end: [110, -2, 300] },
+  { x: 40, name: 'Cable C → 4 × 50 kg load cells', color: '#333', end: [270, -2, 220] }
+];
+const extLabels = [];
+const glandMat = M.black;
+const cableMat = new THREE.MeshStandardMaterial({ color: '#2a2a2a', roughness: 0.7 });
+for (const e of EXT) {
+  const nut = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 4, 6), glandMat);
+  nut.rotation.x = Math.PI / 2; nut.position.set(e.x, 22, D / 2 + 2); scene.add(nut);
+  const dome = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 6.5, 9, 16), glandMat);
+  dome.rotation.x = Math.PI / 2; dome.position.set(e.x, 22, D / 2 + 8); scene.add(dome);
+  const curve = new THREE.CatmullRomCurve3([V(e.x, 22, D / 2 + 10), V(e.x, 20, D / 2 + 45), V(e.x * 0.6 + e.end[0] * 0.4, 6, (D / 2 + 45 + e.end[2]) / 2),
+    V(...e.end).add(V(0, 3, 0))]);
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 3, 10), cableMat);
+  cable.castShadow = true; scene.add(cable);
+  const el = Object.assign(document.createElement('div'), { className: 'lbl ext', textContent: e.name });
+  labelsEl.appendChild(el);
+  extLabels.push({ el, p: V(...e.end).add(V(0, 12, 0)) });
+}
+
+// ---------- Wiring (tubes from part to part, hidden in exploded view) ----------
+function V(x, y, z) { return new THREE.Vector3(x, y, z); }
+const C = { v33: '#e53935', gnd: '#222222', vsys: '#ff9800', sda: '#1e88e5', scl: '#fdd835', ow: '#f5f5f5', hx: '#43a047', irq: '#ab47bc', rf: '#9e9e9e' };
+const wires = new THREE.Group(); scene.add(wires);
+function port(id, dx, dz, dy = 0) {
+  const p = parts[id];
+  const top = p.group.userData.top ?? 10;
+  return p.home.clone().add(V(dx, top + 2 + dy, dz));
+}
+function wire(a, b, color, hop = 14, r = 0.75) {
+  const mid1 = a.clone().lerp(b, 0.25); mid1.y = Math.max(a.y, b.y) + hop;
+  const mid2 = a.clone().lerp(b, 0.75); mid2.y = Math.max(a.y, b.y) + hop;
+  const curve = new THREE.CatmullRomCurve3([a, a.clone().add(V(0, 3, 0)), mid1, mid2, b.clone().add(V(0, 3, 0)), b]);
+  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, r, 6),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.5 }));
+  m.castShadow = true; wires.add(m);
+}
+// RAK header pins sit along its back edge (z = -20 - 19.5)
+const rak = (i) => port('rak', -18 + i * 3, -19.5, 2);
+// power
+wire(port('bat', 30, -10, 0), port('gauge', -8, -6), C.v33, 10);
+wire(port('bat', 30, -4, 0), port('gauge', -6, -6), C.gnd, 10);
+wire(port('gauge', 8, -6), port('bq', 10, -8), C.v33, 8);
+wire(port('gauge', 10, -6), port('bq', 12, -8), C.gnd, 8);
+wire(port('bq', 12, 8), V(-2, 14, 0), C.vsys, 10);                    // OUT -> fuse
+wire(V(-2, 14, 0), port('rak', 20, 12), C.vsys, 12);                  // fuse -> P3
+const fuse = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 14, 12), M.black);
+fuse.rotation.z = Math.PI / 2; fuse.position.set(-2, 14, 0); fuse.castShadow = true; wires.add(fuse);
+wire(V(-50, 22, D / 2 - 4), port('bq', -12, 8), C.v33, 6);             // solar +
+wire(V(-48, 22, D / 2 - 4), port('bq', -10, 8), C.gnd, 6);             // solar -
+// I2C bus + 3V3/GND to the boards
+for (const [id, dx] of [['gauge', 0], ['acc', -4]]) {
+  wire(rak(0), port(id, dx - 4, -7), C.sda, 18);
+  wire(rak(1), port(id, dx - 1, -7), C.scl, 18);
+  wire(rak(2), port(id, dx + 2, -7), C.v33, 18);
+  wire(rak(3), port(id, dx + 5, -7), C.gnd, 18);
+}
+for (const [id, k] of [['tbA1', 0], ['tbB', 1]]) {
+  wire(rak(0), port(id, -5, 0), C.sda, 22 + k * 4);
+  wire(rak(1), port(id, -2, 0), C.scl, 22 + k * 4);
+  wire(rak(2), port(id, 2, 0), C.v33, 22 + k * 4);
+  wire(rak(3), port(id, 5, 0), C.gnd, 22 + k * 4);
+}
+// 1-Wire
+wire(rak(4), port('ds2', 15, 0, -6), C.ow, 16);
+wire(rak(4), port('tbA2', -5, 0), C.ow, 20);
+wire(rak(8), port('tbA2', -2, 0), C.irq, 20);                         // lid switch
+// HX711 path
+wire(rak(5), port('sw', -4, -5), C.hx, 16);
+wire(port('sw', 4, -5), port('hx', -10, -7), C.v33, 8);
+wire(rak(6), port('hx', -4, -7), C.hx, 16);
+wire(rak(7), port('hx', -1, -7), C.hx, 16);
+for (let i = 0; i < 4; i++) wire(port('hx', 8 + i * 1.5, 8), port('tbC', -5 + i * 3.5, 0), [C.v33, C.gnd, C.hx, C.ow][i], 8, 0.6);
+// interrupt + LEDs
+wire(rak(9), port('acc', 6, -7), C.irq, 14);
+wire(rak(10), port('leds', -6, 0), C.irq, 8, 0.6);
+// RF coax U.FL -> bulkhead
+wire(port('rak', 1, -10, 2.5), V(72, 45, -15), C.rf, 14, 1.1);
+
+// ---------- Selection / info ----------
+const infoEl = document.getElementById('info');
+let selected = null;
+function select(id) {
+  selected = id;
+  const d = PART_DATA[id];
+  for (const [k, p] of Object.entries(parts)) {
+    p.el.classList.toggle('sel', k === id);
+    p.group.traverse((m) => { if (m.isMesh && m.material.emissive && !ledMats.includes(m.material)) {
+      m.material = m.material.clone(); m.material.emissive.set(k === id ? '#3a2f00' : '#000'); } });
+  }
+  infoEl.style.display = 'block';
+  infoEl.innerHTML = `<h1>${d.name}</h1><div class="item">PNR purchase list item ${d.item}</div>
+    ${d.role ? `<h2>Function</h2>${d.role}` : ''}
+    <h2>Connections</h2><ul>${d.conns.map((c) => `<li>${c}</li>`).join('')}</ul>`;
+}
+const ray = new THREE.Raycaster();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), camera);
+  const hit = ray.intersectObjects(pickables, false)[0];
+  if (hit) select(hit.object.userData.part);
+  else { infoEl.style.display = 'none'; selected = null; Object.values(parts).forEach((p) => p.el.classList.remove('sel')); }
+});
+
+// ---------- Toggles ----------
+const state = { lid: true, explode: false, xray: false, wires: true, labels: true };
+let lidAngle = 0, explodeK = 0;
+function toggle(btn, key, after) {
+  const b = document.getElementById(btn);
+  b.onclick = () => { state[key] = !state[key]; b.classList.toggle('on', state[key]); after && after(); };
+}
+toggle('bLid', 'lid');
+toggle('bExplode', 'explode', () => { if (state.explode && !state.lid) document.getElementById('bLid').click(); });
+toggle('bXray', 'xray', () => { wallMat.opacity = state.xray ? 0.22 : 1; wallMat.depthWrite = !state.xray; });
+toggle('bWires', 'wires');
+toggle('bLabels', 'labels', () => { labelsEl.style.display = state.labels ? '' : 'none'; });
+document.getElementById('bSpin').onclick = (e) => { controls.autoRotate = !controls.autoRotate; e.target.classList.toggle('on', controls.autoRotate); };
+
+// explode heights per part
+const LIFT = { rak: 70, bq: 55, gauge: 65, sw: 75, hx: 85, acc: 95, bat: 35, ds2: 45, leds: 100, tbA1: 30, tbA2: 30, tbB: 30, tbC: 30, ant: 0 };
+
+// ---------- Loop ----------
+const tmp = new THREE.Vector3();
+function place(el, p) {
+  tmp.copy(p).project(camera);
+  if (tmp.z > 1) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  el.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${(-tmp.y * 0.5 + 0.5) * innerHeight}px) translate(-50%, -100%)`;
+}
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  lidAngle += ((state.lid ? -1.9 : 0) - lidAngle) * Math.min(1, dt * 4);
+  lidPivot.rotation.x = lidAngle;
+  explodeK += ((state.explode ? 1 : 0) - explodeK) * Math.min(1, dt * 3);
+  for (const [id, p] of Object.entries(parts)) p.group.position.y = p.home.y + (LIFT[id] || 0) * explodeK;
+  wires.visible = state.wires && explodeK < 0.05;
+  // status LEDs: blue join pulse, green uplink blink, red rare error blink
+  ledMats[0].emissiveIntensity = (t % 4) < 0.15 ? 4 : 0.15;
+  ledMats[1].emissiveIntensity = (t % 6) > 5 ? 3 : 0.15;
+  ledMats[2].emissiveIntensity = (t % 11) > 10.7 ? 4 : 0.15;
+  controls.update();
+  if (state.labels) {
+    for (const p of Object.values(parts)) place(p.el, p.group.position.clone().add(V(0, (p.group.userData.top ?? 12) + 10, 0)));
+    for (const l of extLabels) place(l.el, l.p);
+  }
+  renderer.render(scene, camera);
+});
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
